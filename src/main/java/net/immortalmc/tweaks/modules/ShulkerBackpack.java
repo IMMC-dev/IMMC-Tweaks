@@ -3,8 +3,6 @@ package net.immortalmc.tweaks.modules;
 import net.immortalmc.tweaks.immcTweaks;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -23,6 +21,7 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.Tag;
 
 import net.kyori.adventure.text.Component;
 
@@ -36,7 +35,9 @@ import java.util.Map;
  * Config: shulker-backpack.enabled (the on/off switch is handled in immcTweaks).
  */
 public class ShulkerBackpack implements Listener {
-    private static final Material SHULKER_BOX = Material.SHULKER_BOX;
+    private static boolean isShulker(ItemStack item) {
+        return item != null && Tag.SHULKER_BOXES.isTagged(item.getType());
+    }
 
     // Maps players to the slot of their shulker box (the tagged slot).
     // This tracks which shulker each player has open in their backpack.
@@ -83,7 +84,7 @@ public class ShulkerBackpack implements Listener {
 
         // Only shulker boxes
         ItemStack clickedItem = event.getCurrentItem();
-        if (clickedItem == null || clickedItem.getType() != SHULKER_BOX) return;
+        if (!isShulker(clickedItem)) return;
         if (!(clickedItem.getItemMeta() instanceof BlockStateMeta)) return;
 
         // Never pick the shulker up with the cursor
@@ -114,7 +115,7 @@ public class ShulkerBackpack implements Listener {
             slot = inventory.getHeldItemSlot();
         } else {
             // Main hand has priority over off hand
-            if (inventory.getItemInMainHand().getType() == SHULKER_BOX) return;
+            if (isShulker(inventory.getItemInMainHand())) return;
             slot = 40;
         }
 
@@ -128,7 +129,7 @@ public class ShulkerBackpack implements Listener {
         if (openPreviews.containsKey(player)) return;
 
         ItemStack item = player.getInventory().getItem(slot);
-        if (item == null || item.getType() != SHULKER_BOX) return;
+        if (!isShulker(item)) return;
         if (!(item.getItemMeta() instanceof BlockStateMeta bsm)) return;
         if (!(bsm.getBlockState() instanceof ShulkerBox box)) return;
 
@@ -190,7 +191,7 @@ public class ShulkerBackpack implements Listener {
         if (slot == null) return;
 
         ItemStack item = player.getInventory().getItem(slot);
-        if (item == null || item.getType() != SHULKER_BOX) return;
+        if (!isShulker(item)) return;
         if (!(item.getItemMeta() instanceof BlockStateMeta bsm)) return;
         if (!(bsm.getBlockState() instanceof ShulkerBox box)) return;
 
