@@ -157,7 +157,7 @@ public class ShulkerBackpack implements Listener {
 
         playShulkerSound(player, Sound.BLOCK_SHULKER_BOX_OPEN);
 
-        plugin.getLogger().info("[ShulkerBackpack] Opened shulker for " + player.getName() + " from slot " + slot);
+        //plugin.getLogger().info("[ShulkerBackpack] Opened shulker for " + player.getName() + " from slot " + slot);
     }
 
     // Handles clicks on the preview inventory.
