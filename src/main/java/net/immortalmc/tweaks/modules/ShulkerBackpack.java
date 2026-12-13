@@ -3,6 +3,7 @@ package net.immortalmc.tweaks.modules;
 import net.immortalmc.tweaks.immcTweaks;
 
 import org.bukkit.Bukkit;
+import org.bukkit.SoundCategory;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -21,12 +22,15 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.Tag;
 
 import net.kyori.adventure.text.Component;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Shulker Backpack module - opens shulker box inventory when right-clicked in inventory.
@@ -51,6 +55,12 @@ public class ShulkerBackpack implements Listener {
 
     public ShulkerBackpack(immcTweaks plugin) {
         this.plugin = plugin;
+    }
+
+    private void playShulkerSound(Player player, Sound sound) {
+        // Vanilla uses volume 0.5 and a pitch between 0.9 and 1.0
+        float pitch = 0.9f + ThreadLocalRandom.current().nextFloat() * 0.1f;
+        player.getWorld().playSound(player.getLocation(), sound, SoundCategory.BLOCKS, 0.5f, pitch);
     }
 
     // Handles right-clicks in the player's inventory.
@@ -145,6 +155,8 @@ public class ShulkerBackpack implements Listener {
         openPreviews.put(player, preview);
         activeShulkerSlots.put(player, slot);
 
+        playShulkerSound(player, Sound.BLOCK_SHULKER_BOX_OPEN);
+
         plugin.getLogger().info("[ShulkerBackpack] Opened shulker for " + player.getName() + " from slot " + slot);
     }
 
@@ -213,5 +225,7 @@ public class ShulkerBackpack implements Listener {
 
         openPreviews.remove(player);
         activeShulkerSlots.remove(player);
+
+        playShulkerSound(player, Sound.BLOCK_SHULKER_BOX_CLOSE);
     }
 }
