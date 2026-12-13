@@ -122,5 +122,5 @@ sign-text-colour:
 | Coloured Item Names     | https://www.spigotmc.org/resources/anvilcolors.109155/                                                                     | Done ✅            |
 | Coloured Sign Text      | https://www.spigotmc.org/resources/colored-signs.31676/                                                                    | Done ✅            |
 | Creeper Confetti        | https://www.spigotmc.org/resources/creeperconfetti.85204/                                                                  | Done ✅            |
-| Shulker Backpacks       | https://www.spigotmc.org/resources/eshulkerbox-let-players-interact-with-shulker-boxes-in-a-better-way-and-comfort.106156/ | To Do ⏰           |
+| Shulker Backpacks       | https://www.spigotmc.org/resources/eshulkerbox-let-players-interact-with-shulker-boxes-in-a-better-way-and-comfort.106156/ | Done ✅            |
 | Bone Meal Small Flowers | https://www.spigotmc.org/resources/flowermeal.103720/                                                                      | Done ✅            |

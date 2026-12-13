@@ -215,6 +215,8 @@ public class ShulkerBackpack implements Listener {
         Inventory preview = openPreviews.get(player);
         if (preview == null || event.getInventory() != preview) return;
 
+        syncPreviewToShulker(player); // final sync before cleanup
+
         openPreviews.remove(player);
         Integer slot = activeShulkerSlots.remove(player);
 
