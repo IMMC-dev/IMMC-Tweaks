@@ -37,7 +37,6 @@ import java.util.Map;
  */
 public class ShulkerBackpack implements Listener {
     private static final Material SHULKER_BOX = Material.SHULKER_BOX;
-    private final NamespacedKey SHULKER_TAG_KEY;
 
     // Maps players to the slot of their shulker box (the tagged slot).
     // This tracks which shulker each player has open in their backpack.
@@ -51,7 +50,6 @@ public class ShulkerBackpack implements Listener {
 
     public ShulkerBackpack(immcTweaks plugin) {
         this.plugin = plugin;
-        this.SHULKER_TAG_KEY = new NamespacedKey(plugin, "shulker_backpack_tag");
     }
 
     // Handles right-clicks in the player's inventory.
@@ -200,9 +198,6 @@ public class ShulkerBackpack implements Listener {
         box.getInventory().setContents(preview.getContents());
         bsm.setBlockState(box);
 
-        // Remove the tag if the interact path added one
-        bsm.getPersistentDataContainer().remove(SHULKER_TAG_KEY);
-
         item.setItemMeta(bsm);
     }
 
@@ -218,21 +213,6 @@ public class ShulkerBackpack implements Listener {
         syncPreviewToShulker(player); // final sync before cleanup
 
         openPreviews.remove(player);
-        Integer slot = activeShulkerSlots.remove(player);
-
-        if (slot != null) {
-            ItemStack item = player.getInventory().getItem(slot);
-            if (item != null
-                    && item.getType() == SHULKER_BOX
-                    && item.getItemMeta() instanceof BlockStateMeta bsm
-                    && bsm.getBlockState() instanceof ShulkerBox) {
-
-                // Remove the tag if the interact path added one
-                bsm.getPersistentDataContainer().remove(SHULKER_TAG_KEY);
-                item.setItemMeta(bsm);
-            }
-        }
-
-        preview.clear();
+        activeShulkerSlots.remove(player);
     }
 }
