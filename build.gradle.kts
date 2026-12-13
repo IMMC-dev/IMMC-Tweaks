@@ -11,7 +11,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.+")
 }
 
 java {
@@ -20,6 +20,6 @@ java {
 
 tasks {
   runServer {
-    minecraftVersion("26.3")
+    minecraftVersion("26.4")
   }
 }
