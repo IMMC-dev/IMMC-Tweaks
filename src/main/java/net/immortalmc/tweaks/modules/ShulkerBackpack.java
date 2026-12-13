@@ -158,7 +158,7 @@ public class ShulkerBackpack implements Listener {
         if (preview == null) return;
 
         // Sync whenever interacting with preview or player inventory while preview is open
-        if (event.getInventory() == preview || event.getInventory() == player.getInventory()) {
+        if (event.getInventory() == preview) {
             Bukkit.getScheduler().runTask(plugin, () -> syncPreviewToShulker(player));
         }
     }
@@ -173,7 +173,7 @@ public class ShulkerBackpack implements Listener {
         if (preview == null) return;
 
         // Sync when dragging items in preview or player inventory
-        if (event.getInventory() == preview || event.getInventory() == player.getInventory()) {
+        if (event.getInventory() == preview) {
             Bukkit.getScheduler().runTask(plugin, () -> syncPreviewToShulker(player));
         }
     }
@@ -181,14 +181,12 @@ public class ShulkerBackpack implements Listener {
     // Syncs the preview inventory contents back to the shulker box.
     // Only syncs if the preview is still open and the shulker box is still valid.
     private void syncPreviewToShulker(Player player) {
-        // Only sync if the preview is still open and tagged
+        // Only sync if the preview is still open 
         if (!openPreviews.containsKey(player) || !activeShulkerSlots.containsKey(player)) return;
 
         Inventory preview = openPreviews.get(player);
-        if (preview == null) return;
-
         Integer slot = activeShulkerSlots.get(player);
-        if (slot == null) return;
+        if (preview == null || slot == null) return;
 
         ItemStack item = player.getInventory().getItem(slot);
         if (!isShulker(item)) return;
@@ -203,7 +201,7 @@ public class ShulkerBackpack implements Listener {
     }
 
     // Handles closing the shulker backpack preview.
-    // Cleans up the maps and clears the preview inventory.
+    // Cleans up the maps.
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onInventoryClose(InventoryCloseEvent event) {
         if (!(event.getPlayer() instanceof Player player)) return;
