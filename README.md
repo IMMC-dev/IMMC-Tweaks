@@ -1,3 +1,9 @@
+[![Migrated to Lia's Forgejo](https://drive.liahowie.net/public.php/dav/files/Tkd55apPbFsnwwq/)](https://git.liahowie.net/IMMC/IMMC-Tweaks)
+[Click Here!](https://git.liahowie.net/IMMC/IMMC-Tweaks)
+
+---
+
+
 # IMMC Tweaks
 
 The bespoke plugin for server-side tweaks on IMMC: Survival. Each tweak module is independently toggle-able in the config.
